@@ -66,7 +66,7 @@ outcome's consumer boundary, not a particular agent client or the person authori
   harness or environment defect. An unresolved failure MUST remain inconclusive. When it cannot be
   resolved, the session MUST report it to the operator through existing
   [blocker/health evidence](blocker/GUIDE.md) and the final report; it MUST NOT report either a pass or an
-  established product defect without evidence.
+  established product defect.
   A session MUST NOT skip a failing check, add arbitrary sleeps, or retry an unchanged failure until
   green. Failure alone MUST NOT justify deleting a check.
 - Evidence MUST identify the exact candidate, the commands or operator scenarios exercised, observed

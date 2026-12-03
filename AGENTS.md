@@ -9,5 +9,4 @@
 - Make installation idempotent and non-destructive. Never replace an existing skill without an explicit installer option and a backup.
 - Follow the portable [consumer-boundary verification policy](skills/github-work-accountability/execute/GUIDE.md#verification-policy), including reader walkthroughs for guidance-only changes, disposable internal diagnostics, failure attribution, and independently approved judging rules. Do not duplicate it with a separate testing convention.
 - Keep local QA deterministic and credential-free. Drive the real commands against `tests/github_sim.py`, a faithful external GitHub simulator, and observe boards, columns, groups, issue links, receipts, and errors. Put checks requiring real GitHub inside the tool's own verified run.
-- Deliver substantive planned changes through the canonical ADR, independent design review, source-bound tasks, release milestone, approved Ready state, execution, independent candidate acceptance, landing, publication, and verified release closure. Editing guidance or reporting green checks is not delivery.
 - Run `./tests/run.sh` before publishing changes.
