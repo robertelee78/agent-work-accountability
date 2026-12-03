@@ -16,11 +16,26 @@ A session working this leaf MUST also follow the [execute domain rules](../GUIDE
    awa comment N --event verdict --actor reviewer-1 --body verdict.md    # prints the comment URL
    ```
 
+   - The reviewer MUST apply the [verification policy](../GUIDE.md#verification-policy) against the
+     approved requirement and exact candidate, not merely accept a green suite or the implementer's
+     assertion. The posted verdict MUST name observed evidence, any gaps, and the immutable trusted
+     base- or default-branch revision supplying the governing review rules.
+   - Those rules MUST NOT come from the candidate's edits. Changes to acceptance criteria or judging
+     rules MUST receive separate approval from the appropriate authority; a candidate MUST NOT
+     authorize itself. The reviewer MUST assess changed or removed checks against that approved
+     contract, not treat new expectations as authority or categorically forbid legitimate updates.
+   - Unresolved required verification MUST NOT support acceptance. If the candidate changes, the session
+     MUST obtain renewed evidence and an independent verdict for the new candidate, rechecking affected
+     criteria rather than automatically transferring an old verdict.
+
    The posted comment reads:
 
    ```text
    <!-- work-accountability:event key=OWNER/REPO:DOC:ITEM event=verdict actor=reviewer-1 time=2026-10-19T13:00:00Z -->
    Accepted https://github.com/OWNER/REPO/commit/FULL_SHA against every criterion.
+   Evidence: exercised the real CLI dry-run and apply; observed the expected board membership,
+   preserved human issue text, and refusal of stale inputs. Output: ARTIFACT_URL.
+   Verification gaps: none. Governing review rules: TRUSTED_BASE_FULL_SHA; approved requirement: SOURCE_REF.
    ```
 
 2. The session MUST draft, set `work_phase` to `Release ready`, and add:

@@ -65,7 +65,7 @@ A session MUST use this leaf when:
    Acceptance:
    - observable completion criterion
 
-   Validation: how acceptance will be proved
+   Validation: the consumer-facing flow, correctness oracle, material error/compatibility cases, and proof
 
    Delivery boundary: the event that makes this item Done
    Planned delivery: release next
@@ -88,6 +88,11 @@ A session MUST use this leaf when:
      briefly say why it matters. The session MUST use existing references rather than paste long
      snippets; it MUST NOT invent references, design decisions or exclusions. A short source excerpt
      MAY be included when it adds essential context; exact provenance stays in the extraction.
+   - Validation MUST follow the [operator-level verification policy](../../execute/GUIDE.md#verification-policy):
+     name the actual consumer interface or flow, what determines correctness, material failure or
+     compatibility cases, and expected evidence. The session MUST keep this within the existing
+     Acceptance and Validation text; it MUST NOT substitute "tests pass" or require a new test artifact
+     merely because code changed.
    - Existing issues and extraction manifests MUST NOT be bulk-rewritten solely to adopt these headings.
 
 4. **Attachment and reconciliation.** The session MUST create epics and stories as native sub-issues of their

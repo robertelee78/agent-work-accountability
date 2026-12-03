@@ -11,6 +11,18 @@ A session working this leaf MUST also follow the [execute domain rules](../GUIDE
 
 1. The session MUST identify the immutable candidate: a commit, artifact digest, deployment identity or
    another immutable reference. A branch name is not immutable, so the session MUST NOT use it.
+   Before submission, the session MUST apply the [verification policy](../GUIDE.md#verification-policy).
+   It MUST post a proportional record of the exact candidate, commands or consumer scenarios, observed
+   results, and failed or not-run checks, with linked output where useful:
+
+   ```sh
+   awa comment N --event candidate --actor impl-1 --body candidate.md
+   ```
+
+   The session MUST use this existing marker comment to hold the record; `candidate.ref` MUST remain
+   the immutable result, not the comment URL. A diagnostic unit check or green suite alone MUST NOT
+   replace outcome proof. If verification is inconclusive, the session MUST disclose the gap; a candidate
+   MAY enter Acceptance for independent testing but MUST NOT be represented as verified or accepted.
 2. The session MUST draft, set the story's `work_phase` to `Acceptance`, change its attempt's `state` to
    `submitted`, and add:
 

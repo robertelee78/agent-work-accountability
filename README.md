@@ -160,6 +160,8 @@ The skill is a progressive-disclosure tree: one entry [`SKILL.md`](skills/github
 
 The tests run the real commands the way an agent would and check what a person sees. The reconciler runs unchanged against `tests/github_sim.py`, a stateful stand-in for the GitHub REST and GraphQL calls it makes, put on `PATH` as `gh`. Scenarios assert which cards sit in which board column, how the section table groups, where issue links point, which old boards are closed, and what the command printed. They include merging a document's per-section boards, refusing conflicting or stale updates, and losing the response to every single write and rerunning. The other suites validate the skill structure, installation in arbitrary and known client directories, source binding for extractions, and repository-native ADR inspection. Nothing touches live GitHub or needs credentials; the reconciler's own board check is the live proof on first use.
 
+Verification proves the approved outcome at the real consumer boundary—not a green suite alone. That includes CLI, UI, API, or public library flows, and reader walkthroughs for guidance-only changes; a walkthrough is not runtime proof of code. Permanent QA stays at that boundary, while internal checks are disposable diagnostics. Follow the portable [verification policy](skills/github-work-accountability/execute/GUIDE.md#verification-policy) for harness reuse, obsolete assertions, inconclusive failures, and candidate-bound independent acceptance. The same policy applies here, without a blanket migration of existing tests.
+
 ## Project layout
 
 ```text

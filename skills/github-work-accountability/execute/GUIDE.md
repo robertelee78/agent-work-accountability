@@ -41,6 +41,40 @@ A session MUST open the leaf that the second column names for the event in the f
 - Agents usually share one GitHub identity, so the `actor`, `author` and `implementer` strings in evidence
   are what distinguish them. Each MUST name the real agent or person, on one line.
 
+## Verification policy
+
+Verification proves the approved outcome, not compliance with a test suite. Operator-level means the
+outcome's consumer boundary, not a particular agent client or the person authorizing work.
+
+- A session MUST verify through the interface the outcome's real consumer uses, for example a CLI, UI,
+  API, documented public library interface, or published guidance. For guidance-only changes, a reader
+  walkthrough applying the delivered text MUST serve as boundary proof, not runtime proof of any code.
+  A session MUST judge a check by the boundary and behavior exercised, not its test-type label.
+  A passing check that leaves the required consumer flow broken MUST NOT count as acceptance.
+- Permanent verification MUST exercise that consumer boundary. A harness MAY use faithful local
+  simulators for external services, but MUST NOT mock away the product behavior being judged.
+  Lower-level checks MAY be used as disposable diagnostics; a session MUST NOT add them as permanent
+  verification artifacts and MUST remove its temporary diagnostics after use.
+- A session MUST reuse an existing operator harness when it covers the outcome. It SHOULD retain a new
+  scenario only when it protects a meaningful recurring flow or regression; direct operator evidence MAY
+  suffice otherwise. A code change alone MUST NOT create an obligation to add a test file or scenario.
+- The approved product contract MUST take precedence over obsolete assertions. As a session touches
+  affected behavior, it MAY update or remove conflicting checks without separate permission, provided it
+  demonstrates the approved replacement outcome and reports what changed and why. It MUST NOT preserve
+  obsolete behavior just to make checks pass, or launch an unrelated test purge.
+- A session MUST diagnose a failure at the product boundary to distinguish a product defect from a
+  harness or environment defect. An unresolved failure MUST remain inconclusive. When it cannot be
+  resolved, the session MUST report it to the operator through existing
+  [blocker/health evidence](blocker/GUIDE.md) and the final report; it MUST NOT report either a pass or an
+  established product defect without evidence.
+  A session MUST NOT skip a failing check, add arbitrary sleeps, or retry an unchanged failure until
+  green. Failure alone MUST NOT justify deleting a check.
+- Evidence MUST identify the exact candidate, the commands or operator scenarios exercised, observed
+  results, and verification gaps, including failed and not-run checks. A session MUST keep this record
+  proportional to the work and use existing submission or verdict text and linked output; it MUST NOT
+  require new task headings, schema fields, commit stamps, test counts, or approval stages.
+  Unverified work MUST be described as unverified, not accepted.
+
 ## Marker comments
 
 Every evidence comment a session posts MUST carry a marker as its first line:

@@ -43,6 +43,13 @@ bind its canonical bytes.
      It MUST link relevant ADR sections, code paths or symbols, and documentation when they exist,
      with a short explanation of their relevance, rather than paste background or prescribe every step.
      It MUST NOT add speculative scope or exhaustive reading lists just to fill the sections.
+   - Validation MUST name the consumer-facing flow or interface that demonstrates the outcome, what
+     determines correctness (the approved requirement, invariant, or reference behavior with approved
+     differences), and the evidence expected. It MUST include material failure or compatibility cases
+     implied by the work, without inventing scope or an exhaustive checklist. The session MUST follow the
+     [operator-level verification policy](../../execute/GUIDE.md#verification-policy); a generic
+     "tests pass" MUST NOT substitute for outcome proof. This MUST fit the existing Acceptance and
+     Validation text, not add a separate QA plan or mandate new tests.
    - A story SHOULD have one acceptance boundary that one execution session can reasonably advance. The
      session SHOULD split a story when it has independently valuable outcomes, different owners, different
      delivery boundaries, or acceptance evidence that can pass and fail independently, and SHOULD keep tasks
@@ -68,7 +75,7 @@ bind its canonical bytes.
        "source_quotes": ["The release workflow MUST freeze a manifest bound to the exact tag and asset digest."],
        "outcome": "A generated manifest is bound to immutable release inputs.",
        "acceptance": ["The manifest records the exact tag and asset digest."],
-       "validation": "Run the manifest verifier against the candidate tag.",
+       "validation": "Run the published manifest verifier against the candidate tag and asset digest; compare with immutable release inputs and demonstrate rejection of a mismatched digest.",
        "delivery_boundary": "Included in a published GitHub release.",
        "delivery": {"kind": "release", "release": "next"},
        "dependencies": []

@@ -33,12 +33,13 @@ snapshot_repo() {
   fi
 }
 
+expected_skill_version="$(awk '$1 == "version:" { gsub(/"/, "", $2); print $2; exit }' "$ROOT/skills/github-work-accountability/SKILL.md")"
 install_output="$TEST_ROOT/install.out"
 "$ROOT/install.sh" --source "$ROOT" --presets all >"$install_output"
 for expected_line in \
   "Source: $ROOT" \
   "Install mode: link" \
-  "Skill version: 0.10.18" \
+  "Skill version: $expected_skill_version" \
   "Update command:" \
   "Readiness check:" \
   "Source revision:" \
@@ -58,7 +59,7 @@ fi
   exit 1
 }
 awa_version_output="$("$HOME/.local/bin/awa" version)"
-grep -Fq "awa 0.10.18" <<< "$awa_version_output" || {
+grep -Fq "awa $expected_skill_version" <<< "$awa_version_output" || {
   echo "awa version did not report the installed skill version" >&2
   exit 1
 }
@@ -111,12 +112,12 @@ SH
 chmod +x "$status_bin/gh"
 status_output="$(env PATH="$status_bin:$PATH" STUB_STATUS_LOG="$TEST_ROOT/status-gh.log" \
   "$HOME/.local/bin/awa" status --repo IOMachines/repo-to-cve --json)"
-python3 - "$status_output" <<'PY'
+python3 - "$status_output" "$expected_skill_version" <<'PY'
 import json
 import sys
 
 payload = json.loads(sys.argv[1])
-assert payload.pop("awa_version") == "0.10.18", payload
+assert payload.pop("awa_version") == sys.argv[2], payload
 assert payload.pop("awa_revision"), payload
 assert payload == {
     "host": "github.com",
@@ -508,7 +509,7 @@ receipt="$portable_root/github-work-accountability/.work-accountability-install.
   echo "portable copy is missing its install revision receipt" >&2
   exit 1
 }
-python3 - "$receipt" "$ROOT" <<'PY'
+python3 - "$receipt" "$ROOT" "$expected_skill_version" <<'PY'
 import json
 from pathlib import Path
 import sys
@@ -517,7 +518,7 @@ receipt = json.loads(Path(sys.argv[1]).read_text())
 assert receipt["schema"] == "github-work-accountability/install-v1"
 assert receipt["source"] == sys.argv[2]
 assert receipt["mode"] == "copy"
-assert receipt["skill_version"] == "0.10.18"
+assert receipt["skill_version"] == sys.argv[3]
 assert len(receipt["skill_digest"]) == 64
 PY
 if find "$portable_root/github-work-accountability" -name '__pycache__' -o -name '*.pyc' -o -name '*.pyo' | grep -q .; then
