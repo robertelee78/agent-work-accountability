@@ -2894,7 +2894,7 @@ def update_project_metadata(
     title: str,
     readme: str,
 ) -> ProjectState:
-    if project.title == title and project.readme == readme and not project.closed:
+    if project.title == title and project.readme == readme:
         return project
     result = mutate_one(
         transport,
@@ -2904,7 +2904,6 @@ def update_project_metadata(
             "projectId": project.id,
             "title": title,
             "readme": readme,
-            "closed": False,
             "clientMutationId": f"work-accountability:{project.id}:metadata",
         },
         f"projectV2 {{ {project_fragment()} }}",
@@ -6746,7 +6745,7 @@ def reconcile(args: argparse.Namespace) -> Receipt:
             initial,
             "private" if fresh else None,
         )
-        if current.title != manifest.project_title or current.readme != desired_readme or current.closed:
+        if current.title != manifest.project_title or current.readme != desired_readme:
             receipt.planned_mutations.append("update Project title/managed README block")
             project = update_project_metadata(transport, current, manifest.project_title, desired_readme)
             receipt.applied_mutations.append("update Project title/managed README block")
@@ -7004,7 +7003,6 @@ def plan_dry_run(
                 if (
                     detail.title != manifest.project_title
                     or detail.readme != desired_readme
-                    or detail.closed
                 ):
                     receipt.planned_mutations.append("update Project title/managed README block")
         else:

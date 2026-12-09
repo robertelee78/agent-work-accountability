@@ -171,6 +171,29 @@ class PrdMigrationTest(unittest.TestCase):
         dry = world.reconcile("--manifest", str(world.write_manifest(draft)))
         self.assertEqual(json.loads(dry.stdout)["planned_mutations"], [])
 
+    def test_reconcile_preserves_closed_project_with_and_without_metadata_changes(self) -> None:
+        world, n = self.world, self.n
+        draft, receipt = migrate(world, n)
+        number = receipt["project_number"]
+        title = world.project(number)["title"]
+        columns = copy.deepcopy(world.board(number))
+        for change_title in (False, True):
+            with self.subTest(change_title=change_title):
+                project = world.project(number)
+                project["closed"] = True
+                if change_title:
+                    project["title"] = "Outdated project title"
+                world.save()
+                preview = world.reconcile("--manifest", str(world.write_manifest(draft)))
+                self.assertEqual(preview.returncode, 0, preview.stderr)
+                planned = json.loads(preview.stdout)["planned_mutations"]
+                self.assertEqual(bool(planned), change_title, planned)
+                result = world.apply(draft)
+                self.assertTrue(result["verified"], result)
+                self.assertTrue(world.project(number)["closed"])
+                self.assertEqual(world.project(number)["title"], title)
+                self.assertEqual(world.board(number), columns)
+
 
     def test_disagreeing_old_board_stops_before_any_write(self) -> None:
         world, n = self.world, self.n
